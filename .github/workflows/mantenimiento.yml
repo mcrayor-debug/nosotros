@@ -1,0 +1,13 @@
+name: Mantenimiento
+# Diario: borra parejas archivadas vencidas y mantiene activo el proyecto Supabase (plan gratuito).
+on:
+  schedule: [{ cron: '17 9 * * *' }]
+  workflow_dispatch:
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar purge-archived
+        run: |
+          curl -fsS -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/purge-archived" \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}"
