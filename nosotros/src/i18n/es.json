@@ -1,0 +1,213 @@
+{
+  "app": {
+    "name": "Nosotros"
+  },
+  "footer": {
+    "by": "Desarrollado por Mario Rivera"
+  },
+  "common": {
+    "close": "Cerrar",
+    "copy": "Copiar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "undo": "Deshacer"
+  },
+  "nav": {
+    "home": "Inicio",
+    "calendar": "Calendario",
+    "notes": "Notas",
+    "wishlist": "Deseos",
+    "gallery": "Galería"
+  },
+  "menu": {
+    "admin": "Administración",
+    "open": "Abrir menú",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión"
+  },
+  "auth": {
+    "google": "Continuar con Google",
+    "intro": "Un espacio privado para dos: fechas, notas, deseos y fotos.",
+    "twoStep": "Después de entrar con Google te pediremos un código de verificación de tu app de autenticación."
+  },
+  "mfa": {
+    "enrollTitle": "Activa la verificación en dos pasos",
+    "enrollHelp": "Escanea el código QR con Google Authenticator u otra app de autenticación y escribe el código de 6 dígitos.",
+    "manualKey": "Clave manual",
+    "verify": "Verificar",
+    "challengeTitle": "Escribe tu código",
+    "challengeHelp": "Abre tu app de autenticación y escribe el código de 6 dígitos.",
+    "invalid": "El código no es válido. Revisa que la hora de tu teléfono sea automática e inténtalo de nuevo."
+  },
+  "onboarding": {
+    "title": "Empecemos",
+    "createTitle": "Crear nuestro espacio",
+    "namePlaceholder": "Nombre del espacio (opcional)",
+    "since": "Fecha en que empezaron (opcional)",
+    "create": "Crear espacio",
+    "joinTitle": "Tengo un código de invitación",
+    "join": "Unirme",
+    "badCode": "El código no existe, ya se usó o venció. Pide uno nuevo.",
+    "tooMany": "Demasiados intentos. Espera 10 minutos e inténtalo de nuevo."
+  },
+  "home": {
+    "daysTogether_one": "día juntos",
+    "daysTogether_many": "días juntos",
+    "daysTogether_other": "días juntos",
+    "inDays": "en {{n}} días",
+    "today": "hoy",
+    "tomorrow": "mañana",
+    "inviteTitle": "Invita a tu pareja",
+    "inviteHelp": "Genera un código y compártelo. Sirve una vez y vence en 48 horas.",
+    "inviteCreate": "Generar código",
+    "upcoming": "Próximos",
+    "seeAll": "Ver todo",
+    "noEvents": "No hay eventos próximos. Agrega el primero en Calendario.",
+    "notes": "Notas recientes",
+    "noNotes": "Aún no hay notas."
+  },
+  "calendar": {
+    "add": "Agregar",
+    "new": "Nuevo evento",
+    "edit": "Editar evento",
+    "title": "Título",
+    "allDay": "Todo el día",
+    "remind": "Recordatorio",
+    "noRemind": "Sin recordatorio",
+    "notes": "Notas (opcional)",
+    "empty": "No hay eventos este día.",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "lead": {
+      "1h": "1 hora antes",
+      "1d": "1 día antes",
+      "1w": "1 semana antes"
+    }
+  },
+  "notes": {
+    "add": "Nueva nota",
+    "new": "Nueva nota",
+    "edit": "Editar nota",
+    "title": "Título",
+    "body": "Escribe aquí…",
+    "untitled": "Sin título",
+    "empty": "Aún no hay notas. Crea la primera."
+  },
+  "wishlist": {
+    "add": "Agregar deseo",
+    "new": "Nuevo deseo",
+    "edit": "Editar deseo",
+    "mine": "Mis deseos",
+    "partner": "Mi pareja",
+    "title": "¿Qué te gustaría?",
+    "note": "Detalles (talla, color, tienda…)",
+    "date": "Fecha deseada (opcional)",
+    "link": "Ver enlace",
+    "badUrl": "El enlace debe empezar con http:// o https://",
+    "showToPartner": "Mostrar este deseo a mi pareja",
+    "showPhotoToPartner": "Mostrar la foto a mi pareja",
+    "removePhoto": "Quitar foto",
+    "visible": "Visible",
+    "hidden": "Solo tú",
+    "visibility": "Visibilidad",
+    "emptyMine": "Aún no has agregado deseos.",
+    "emptyPartner": "Tu pareja aún no ha compartido deseos.",
+    "surpriseHint": "Lo que reserves aquí no lo verá tu pareja.",
+    "reserve": "Reservar",
+    "markBought": "Marcar como comprado",
+    "release": "Liberar",
+    "reservedByYou": "Reservado por ti",
+    "boughtByYou": "Comprado por ti"
+  },
+  "gallery": {
+    "add": "Subir fotos",
+    "uploading": "Subiendo…",
+    "albumPlaceholder": "Álbum (opcional)",
+    "noAlbum": "Sin álbum",
+    "empty": "Aún no hay fotos.",
+    "open": "Abrir foto",
+    "usage": "{{used}} MB de {{cap}} MB usados",
+    "capExceeded": "Se alcanzó el límite de almacenamiento del espacio. Elimina fotos para liberar lugar."
+  },
+  "settings": {
+    "profile": "Tu nombre",
+    "appearance": "Apariencia",
+    "language": "Idioma",
+    "theme": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
+  "whatsapp": {
+    "title": "WhatsApp",
+    "enable": "Mostrar botón de WhatsApp",
+    "help": "Abre WhatsApp con el mensaje listo y tú pulsas enviar. No cuesta nada y la app no envía mensajes sola.",
+    "phone": "Número de {{name}} (México, 10 dígitos)",
+    "invalid": "Escribe un número de 10 dígitos de México.",
+    "open": "Abrir chat de WhatsApp",
+    "remind": "Recordar por WhatsApp",
+    "eventText": "Recuerda: {{title}}, {{date}}"
+  },
+  "notif": {
+    "title": "Avisos",
+    "empty": "No tienes avisos.",
+    "enable": "Activar avisos",
+    "disable": "Desactivar avisos",
+    "on": "Los avisos están activados en este dispositivo.",
+    "off": "Los avisos están desactivados en este dispositivo.",
+    "unsupported": "Este navegador no admite avisos push.",
+    "iosInstall": "En iPhone, instala la app: toca Compartir y luego Agregar a pantalla de inicio. Después podrás activar los avisos.",
+    "event_reminder": "Recordatorio: {{title}} ({{lead}})",
+    "event_new": "{{by}} agregó el evento {{title}}",
+    "partner_joined": "{{name}} se unió a su espacio",
+    "relationship_archived": "El espacio pasó a modo solo lectura"
+  },
+  "security": {
+    "title": "Verificación de identidad",
+    "help": "Para exportar datos, ver el enlace de agenda o terminar la relación, vuelve a entrar con Google y escribe tu código TOTP.",
+    "verify": "Verificar ahora",
+    "fresh": "Verificado. Vigente unos {{min}} min.",
+    "verifyNote": "Te llevará a Google y volverás aquí. Google puede no pedir contraseña de nuevo.",
+    "needStepUp": "Primero verifica tu identidad en Ajustes."
+  },
+  "agenda": {
+    "title": "Agenda en Google Calendar",
+    "help": "Suscribe tu agenda con un enlace privado o descarga un archivo .ics. Incluye solo los eventos del calendario.",
+    "show": "Ver enlace",
+    "regenerate": "Generar nuevo enlace",
+    "download": "Descargar .ics",
+    "failed": "No se pudo descargar la agenda.",
+    "howTo": "En Google Calendar: Otros calendarios, Desde URL, y pega el enlace. Puede tardar horas en actualizarse.",
+    "warning": "Quien tenga este enlace puede ver tus eventos. Si se filtra, genera uno nuevo."
+  },
+  "export": {
+    "title": "Exportar mis datos",
+    "help": "Descarga un ZIP con tus datos y las fotos que puedes ver. Máximo 3 veces cada 24 horas.",
+    "button": "Exportar",
+    "working": "Preparando…",
+    "rateLimited": "Llegaste al límite de exportaciones de hoy."
+  },
+  "relation": {
+    "title": "Datos y relación",
+    "help": "Terminar la relación archiva el espacio en solo lectura durante 30 días y luego lo borra de forma definitiva. Exporta tus datos antes.",
+    "request": "Solicitar habilitación",
+    "requested": "Solicitud enviada. Te avisaremos cuando esté habilitado.",
+    "typeWord": "Para confirmar, escribe {{word}}",
+    "word": "TERMINAR",
+    "end": "Terminar y archivar",
+    "archived": "El espacio está archivado y se borrará el {{date}}. Puedes exportar tus datos y borrar tus deseos cuando quieras.",
+    "banner": "Modo solo lectura. Se borrará todo el {{date}}."
+  },
+  "admin": {
+    "title": "Administración",
+    "help": "Solicitudes para habilitar el fin de relación. Aquí no se muestra contenido privado.",
+    "empty": "No hay solicitudes pendientes.",
+    "enable": "Habilitar",
+    "unknown": "Sin nombre",
+    "denied": "No tienes acceso a esta sección."
+  }
+}
