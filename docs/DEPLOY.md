@@ -11,7 +11,7 @@ Tiempo estimado: 60–90 minutos. Todos los comandos se escriben en la **termina
 | GitHub | Repositorio y automatizaciones |
 | Supabase | Base de datos, login, archivos, funciones |
 | Google Cloud | Solo tú, para crear las credenciales de "Iniciar sesión con Google" |
-| Cloudflare | Hosting de la app (Pages) |
+| Cloudflare | Hosting de la app (Workers) |
 
 Los usuarios finales solo necesitan su cuenta de Google normal.
 
@@ -184,25 +184,43 @@ select id from auth.users where email = 'TU_CORREO@gmail.com';
 
 Ejecuta `supabase/tests/rls_check.sql` en el SQL Editor. La tabla final debe mostrar **PASS** en todas las filas y no deja datos (termina en ROLLBACK). Si alguna dice FAIL, no publiques.
 
-## Paso 11. Publicar en Cloudflare Pages
+## Paso 11. Publicar en Cloudflare Workers
 
-1. dash.cloudflare.com > **Workers & Pages > Create > Pages > Connect to Git**, y elige el repo `nosotros`.
-2. Configuración de build:
-   - Framework preset: **Vite** (o None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-3. **Environment variables** (Production):
+### 11.1 Actualizar el repositorio
+
+1. Copia `wrangler.jsonc` a la raíz del proyecto (junto a `package.json`).
+2. En la terminal:
+   ```bash
+   git rm public/_redirects
+   git add wrangler.jsonc
+   git commit -m "Despliegue en Cloudflare Workers"
+   git push
    ```
-   VITE_SUPABASE_URL
-   VITE_SUPABASE_ANON_KEY
-   VITE_VAPID_PUBLIC_KEY
-   NODE_VERSION = 20
-   ```
-4. **Save and Deploy**. Obtendrás una URL `https://nosotros-xxx.pages.dev`.
-5. Vuelve a Supabase > **Authentication > URL Configuration**:
-   - Site URL: tu URL de Pages.
-   - Redirect URLs: agrega `https://TU-URL.pages.dev/**` (deja también el de localhost).
-6. Opcional: dominio propio en la pestaña Custom domains de Pages (agrégalo también a Redirect URLs).
+
+### 11.2 Configurar el proyecto en Cloudflare
+
+Si el proyecto `nosotros` ya existe, ábrelo y revisa estos valores. Si no: **Workers & Pages > Create application > Import a repository** y elige el repo.
+
+- Nombre del proyecto: `nosotros` (igual que `name` en `wrangler.jsonc`)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- **Settings > Build > Variables and secrets** (variables de build, no de runtime):
+  ```
+  VITE_SUPABASE_URL
+  VITE_SUPABASE_ANON_KEY
+  VITE_VAPID_PUBLIC_KEY
+  ```
+
+Vite incrusta estas variables al compilar: si cambias alguna, vuelve a desplegar.
+
+### 11.3 Desplegar y conectar Supabase
+
+1. El `git push` lanza el despliegue. Si configuraste las variables después, pulsa **Retry build** en el último despliegue.
+2. Copia la URL `https://nosotros.TU-SUBDOMINIO.workers.dev`.
+3. En Supabase > **Authentication > URL Configuration**:
+   - Site URL: esa URL.
+   - Redirect URLs: agrega `https://nosotros.TU-SUBDOMINIO.workers.dev/**` (deja también la de localhost).
+4. Opcional: dominio propio en **Settings > Domains & Routes** del Worker (agrégalo también a Redirect URLs).
 
 El redireccionamiento de Google (paso 5) **no cambia**: sigue apuntando al callback de Supabase.
 
@@ -243,7 +261,10 @@ Usa dos cuentas de Google (una en una ventana privada).
 | No llegan avisos | Revisa el webhook (paso 9), los secretos (paso 8) y los logs de `send-push` en Supabase > Edge Functions |
 | Recordatorios no se crean | `pg_cron` habilitado y `schedule.sql` ejecutado (paso 4) |
 | Proyecto pausado | Reactívalo en el panel de Supabase; ver "Antes de abrir al público" |
-| Build en Cloudflare falla por Node | Agrega la variable `NODE_VERSION = 20` |
+| Build en Cloudflare falla por Node | Agrega la variable de build `NODE_VERSION = 20` |
+| Wrangler pide Vite 6 o superior | Falta `wrangler.jsonc` en la raíz del repo (paso 11.1) |
+| "Infinite loop detected" en `_redirects` | Elimina `public/_redirects` (paso 11.1) |
+| La app publicada carga en blanco o no conecta | Faltan las variables `VITE_*` de build (paso 11.2) |
 
 **Nota sobre la verificación (step-up):** el servidor la valida con el claim `amr` del token de sesión (login OAuth y TOTP de los últimos 10 minutos). Está escrita según mi conocimiento de cómo Supabase emite ese claim, y no se pudo probar contra un proyecto real al generarla. Si tras *Verificar ahora* sigue rechazando, decodifica tu access token (en la consola del navegador: `JSON.parse(atob(token.split('.')[1]))`, o en jwt.io), mira el campo `amr` y ajusta la función `step_up_ok()` a los métodos y marcas de tiempo reales.
 
